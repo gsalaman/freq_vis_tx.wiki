@@ -14,4 +14,13 @@ Second, you don't want too much delay between the sample collection and the disp
 - Note that our transforms only allow 32, 64, 128, or 256 points.
 
 * Some numerology
-We can bit-bang the ADC on the mega to get a 
+We can bit-bang the ADC to set sample rate...if we do 20 KHz, that'll give us a 10 KHz range.  Here's a table of sample collection times
+| sample rate | number of samples | frequency range | bin resolution | time to collect samples | Transform time |
+| 20 KHz | 32 | 10 KHz | 312 Hz/bin | 1.6 ms | 1.3 ms | 
+| 20 KHz | 64 | 10 KHz | 156 Hz/bin | 3.2 ms | 2.9 ms |
+| 20 KHz | 128 | 10 KHz | 78 Hz/bin | 6.4 ms | 5.4 ms |
+| 20 KHz | 256 | 10 KHz | 39 Hz/bin | 12.8 ms | 13 ms |
+| 10 KHz | 32 | 5 KHz | 156 Hz/bin | 3.2 ms | 1.3 ms |
+| 10 KHz | 64 | 5 KHz | 78 Hz/bin | 6.4 ms | 2.9 ms |
+| 10 KHz | 128 | 5 KHz | 39 Hz/bin | 12.8 ms | 5.4 ms |
+| 10 KHz | 256 | 5 KHz | 20 Hz/bin | 25.6 ms | 13 ms |
