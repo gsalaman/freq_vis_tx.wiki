@@ -7,4 +7,11 @@ For human perception, there are two things I want to pay attention to.
 First, you don't want large gaps between sample collections...otherwise, you may "miss" quick sounds (like a snare drum kick).
 Second, you don't want too much delay between the sample collection and the display...otherwise, the display will "lag" the heard sounds.  
 
-Here are some numbers:
+* Refresher on frequency transforms
+- The frequency transform will span half the frequency rate.  So, for example, if you are sampling at 10 KHz, your transform will span 0 to 5 KHz.
+- The frequency transform resolution is dependent on the number of samples taken; specifically, there will be half the number of frequency "bins" as number of samples.  So, for example, if you have 100 samples, the resultant transform will have 50 frequency bins.
+- Putting these two together in the example above, you'd have 5 KHz of range, with 50 bins...each 100 KHz each.
+- Note that our transforms only allow 32, 64, 128, or 256 points.
+
+* Some numerology
+We can bit-bang the ADC on the mega to get a 
