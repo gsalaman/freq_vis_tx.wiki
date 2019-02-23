@@ -24,3 +24,12 @@ We can bit-bang the ADC to set sample rate...if we do 20 KHz, that'll give us a 
 | 10 KHz | 64 | 5 KHz | 78 Hz/bin | 6.4 ms | 2.9 ms |
 | 10 KHz | 128 | 5 KHz | 39 Hz/bin | 12.8 ms | 5.4 ms |
 | 10 KHz | 256 | 5 KHz | 20 Hz/bin | 25.6 ms | 13 ms |
+
+For music, I want to go to up to about 3-4 KHz...that'll give indication on "high" tones.  All these values work for that.
+
+I also want a decent resolution...something less than 100 Hz/bin.
+
+So, picking a 20 KHz sample rate with 128 samples, on the surface, gives us a good starting point...we'll be doing 6ish ms of collection and 5ish ms of processing...so while we're missing about half the samples, we're getting data every 5 ms...and there aren't going to be very many sounds QUICKER than that.
+
+Now, here's the rub:  the 64x32 display matrix takes 37 ms (!!!) to do an update.  So, using those numbers, we have 6ms collection, 5 ms processing, and then 37 ms of display time...meaning we've blown BOTH the delay (> 40 ms) and the signal integrity (only showing 6ms out of each 48 ms...or 12.5%.  On the 32x32, it's a little better...only a 14 ms display time, so the delay is decent (19ms), and the signal integrity is marginal (6ms out of 25, or about one quarter).
+
