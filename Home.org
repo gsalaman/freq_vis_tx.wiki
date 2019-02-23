@@ -1,0 +1,10 @@
+* Single processor design notes
+Basic flow:  
+- Collect samples
+- Do transform
+- Display frequency results
+For human perception, there are two things I want to pay attention to.
+First, you don't want large gaps between sample collections...otherwise, you may "miss" quick sounds (like a snare drum kick).
+Second, you don't want too much delay between the sample collection and the display...otherwise, the display will "lag" the heard sounds.  
+
+Here are some numbers:
